@@ -134,6 +134,10 @@ def get_product(product_id: str) -> dict[str, Any]:
 
 @app.get("/")
 def index():
+    # 사용자가 사이트 주소창으로 접속하거나 새로고침을 할 때마다 기존 DB 기록을 완전히 비워줍니다.
+    with connect() as conn:
+        conn.execute("DELETE FROM events")
+        conn.commit()
     return render_template("index.html", users=list(USERS.values()), products=PRODUCTS)
 
 @app.post("/api/event")
